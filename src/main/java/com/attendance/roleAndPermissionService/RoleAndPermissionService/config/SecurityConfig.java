@@ -38,6 +38,7 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/public/**").permitAll()
+                        .requestMatchers("/api/role/health-check").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex->
